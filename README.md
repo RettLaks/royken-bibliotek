@@ -2,8 +2,8 @@
 
 Et digitalt biblioteksystem for Røyken Videregående skole der elever og lærere kan registrere bøker, skrive anmeldelser og oppdage nye favoritter.
 
-🌐 **Publisert nettsted:** [https://YOUR-PROJECT.web.app](https://YOUR-PROJECT.web.app)  
-📦 **GitHub:** [https://github.com/YOUR-USERNAME/royken-bibliotek](https://github.com/YOUR-USERNAME/royken-bibliotek)
+🌐 **Publisert nettsted:** [https://forbredelse2-153c0.web.app](https://forbredelse2-153c0.web.app)  
+📦 **GitHub:** [https://github.com/RettLaks/royken-bibliotek](https://github.com/RettLaks/royken-bibliotek)
 
 ---
 
