@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper functions ─────────────────────────────────────────────
+    function isLoggedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isLoggedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isOwner(userId) {
+      return isLoggedIn() && request.auth.uid == userId;
+    }
+
+    // ── Users ────────────────────────────────────────────────────────
+    match /users/{userId} {
+      // Users can read their own doc; admins can read all
+      allow read: if isOwner(userId) || isAdmin();
+      // Users can create their own doc on registration
+      allow create: if isOwner(userId);
+      // Users can update own non-role fields; admins can update anything
+      allow update: if isOwner(userId) && !('role' in request.resource.data.diff(resource.data).affectedKeys())
+                    || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // ── Books ────────────────────────────────────────────────────────
+    match /books/{bookId} {
+      // Everyone can read books
+      allow read: if true;
+      // Logged-in users can create books
+      allow create: if isLoggedIn();
+      // Owner or admin can update/delete
+      allow update: if isLoggedIn() &&
+                       (resource.data.addedBy == request.auth.uid || isAdmin());
+      allow delete: if isLoggedIn() &&
+                       (resource.data.addedBy == request.auth.uid || isAdmin());
+
+      // ── Reviews (subcollection) ──────────────────────────────────
+      match /reviews/{reviewId} {
+        allow read: if true;
+        allow create: if isLoggedIn();
+        // Owner or admin can update (edit text) or delete
+        allow update: if isLoggedIn() &&
+                         (resource.data.userId == request.auth.uid || isAdmin());
+        allow delete: if isLoggedIn() &&
+                         (resource.data.userId == request.auth.uid || isAdmin());
+      }
+    }
+
+    // ── Reports ──────────────────────────────────────────────────────
+    match /reports/{reportId} {
+      // Only admins can read reports
+      allow read: if isAdmin();
+      // Logged-in users can create reports
+      allow create: if isLoggedIn();
+      // Only admins can update (mark resolved) or delete reports
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+  }
+}

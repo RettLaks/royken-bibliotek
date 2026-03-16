@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Røyken Bibliotek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">📚</span>
+      <span class="logo-text">Røyken <em>Bibliotek</em></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Hjem</a>
+      <a href="pages/faq.html">FAQ</a>
+      <a id="nav-admin" href="pages/admin.html" style="display:none">Admin</a>
+      <a id="nav-add" href="pages/add-book.html" style="display:none" class="btn-outline">+ Legg til bok</a>
+      <a id="nav-login" href="pages/login.html" class="btn-primary">Logg inn</a>
+      <span id="nav-user" style="display:none" class="nav-user">
+        <span id="nav-username"></span>
+        <button id="btn-logout" class="btn-ghost">Logg ut</button>
+      </span>
+    </nav>
+    <button class="hamburger" id="hamburger">☰</button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1>Skolens <em>digitale</em> bibliotek</h1>
+      <p>Del bøker, skriv anmeldelser og oppdage nye favoritter.</p>
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Søk etter tittel eller forfatter…" />
+        <button id="search-btn">Søk</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTERS -->
+  <section class="filters-section">
+    <div class="container">
+      <div class="filter-chips" id="filter-chips">
+        <button class="chip active" data-cat="Alle">Alle</button>
+        <button class="chip" data-cat="Skjønnlitteratur">Skjønnlitteratur</button>
+        <button class="chip" data-cat="Fagbok">Fagbok</button>
+        <button class="chip" data-cat="Fantasy">Fantasy</button>
+        <button class="chip" data-cat="Krim">Krim</button>
+        <button class="chip" data-cat="Biografi">Biografi</button>
+        <button class="chip" data-cat="Ungdom">Ungdom</button>
+        <button class="chip" data-cat="Vitenskap">Vitenskap</button>
+        <button class="chip" data-cat="Historie">Historie</button>
+        <button class="chip" data-cat="Annet">Annet</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK GRID -->
+  <main class="container">
+    <div id="books-grid" class="books-grid">
+      <div class="loading-state">Laster bøker…</div>
+    </div>
+    <div id="no-results" class="no-results" style="display:none">
+      <p>Ingen bøker funnet. <a href="pages/add-book.html">Legg til den første?</a></p>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2025 Røyken VGS Bibliotek</span>
+      <a href="pages/faq.html">FAQ</a>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

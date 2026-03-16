@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bok – Røyken Bibliotek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="../index.html" class="logo">
+      <span class="logo-icon">📚</span>
+      <span class="logo-text">Røyken <em>Bibliotek</em></span>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html">Hjem</a>
+      <a href="faq.html">FAQ</a>
+      <a id="nav-admin" href="admin.html" style="display:none">Admin</a>
+      <a id="nav-add" href="add-book.html" style="display:none" class="btn-outline">+ Legg til bok</a>
+      <a id="nav-login" href="login.html" class="btn-primary">Logg inn</a>
+      <span id="nav-user" style="display:none" class="nav-user">
+        <span id="nav-username"></span>
+        <button id="btn-logout" class="btn-ghost">Logg ut</button>
+      </span>
+    </nav>
+    <button class="hamburger" id="hamburger">☰</button>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Book hero section filled by JS -->
+  <div id="book-hero" class="book-detail-hero">
+    <div class="container">
+      <a href="../index.html" class="back-link" style="color:var(--warm)">← Tilbake</a>
+      <div id="book-hero-content" class="book-detail-layout" style="margin-top:1.5rem">
+        <div class="loading-state">Laster…</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews section filled by JS -->
+  <div class="container book-detail-body">
+    <div id="book-description-box"></div>
+    <section class="reviews-section">
+      <div id="write-review-area"></div>
+      <h2 id="reviews-heading">Anmeldelser</h2>
+      <div id="reviews-list" class="reviews-list">
+        <div class="loading-state">Laster anmeldelser…</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Report modal -->
+  <div id="report-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <h3>Rapporter innhold</h3>
+      <p>Beskriv kort hvorfor dette innholdet er upassende.</p>
+      <textarea id="report-reason" placeholder="Skriv din begrunnelse her…"></textarea>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="report-cancel">Avbryt</button>
+        <button class="btn-danger" id="report-submit">Send rapport</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer"><div class="container footer-inner"><span>© 2025 Røyken VGS Bibliotek</span><a href="faq.html">FAQ</a></div></footer>
+  <script type="module" src="../js/book.js"></script>
+</body>
+</html>

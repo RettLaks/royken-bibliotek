@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrer deg – Røyken Bibliotek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="../index.html" class="logo">
+      <span class="logo-icon">📚</span>
+      <span class="logo-text">Røyken <em>Bibliotek</em></span>
+    </a>
+    <nav class="nav-links"><a href="../index.html">Hjem</a><a href="faq.html">FAQ</a></nav>
+    <button class="hamburger" id="hamburger">☰</button>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <div class="page-wrap" style="padding-top:4rem">
+    <div class="form-card">
+      <h2>Opprett konto</h2>
+      <div class="form-group">
+        <label for="name">Navn</label>
+        <input type="text" id="name" placeholder="Ditt navn" />
+      </div>
+      <div class="form-group">
+        <label for="email">E-postadresse</label>
+        <input type="email" id="email" placeholder="navn@skole.no" />
+      </div>
+      <div class="form-group">
+        <label for="password">Passord</label>
+        <input type="password" id="password" placeholder="Minst 6 tegn" />
+      </div>
+      <div class="form-group">
+        <label for="password2">Bekreft passord</label>
+        <input type="password" id="password2" placeholder="Gjenta passord" />
+        <div id="error-msg" class="form-error"></div>
+      </div>
+      <button class="form-submit" id="register-btn">Opprett konto</button>
+      <p class="form-link">Har du allerede konto? <a href="login.html">Logg inn</a></p>
+    </div>
+  </div>
+
+  <script type="module" src="../js/register.js"></script>
+</body>
+</html>

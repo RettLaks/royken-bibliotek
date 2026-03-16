@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ – Røyken Bibliotek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="../index.html" class="logo">
+      <span class="logo-icon">📚</span>
+      <span class="logo-text">Røyken <em>Bibliotek</em></span>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html">Hjem</a>
+      <a href="faq.html">FAQ</a>
+      <a id="nav-admin" href="admin.html" style="display:none">Admin</a>
+      <a id="nav-add" href="add-book.html" style="display:none" class="btn-outline">+ Legg til bok</a>
+      <a id="nav-login" href="login.html" class="btn-primary">Logg inn</a>
+      <span id="nav-user" style="display:none" class="nav-user">
+        <span id="nav-username"></span>
+        <button id="btn-logout" class="btn-ghost">Logg ut</button>
+      </span>
+    </nav>
+    <button class="hamburger" id="hamburger">☰</button>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <div class="faq-page">
+    <a href="../index.html" class="back-link">← Tilbake til biblioteket</a>
+    <h1 style="margin-top:.5rem">Ofte stilte spørsmål</h1>
+    <p class="lead">Alt du trenger å vite om Røyken VGS digitale bibliotek.</p>
+
+    <!-- Gruppe 1 -->
+    <div class="faq-group" style="margin-bottom:2rem">
+      <h3>📱 Komme i gang</h3>
+
+      <div class="faq-item">
+        <div class="faq-question">Hvem kan bruke biblioteket?</div>
+        <div class="faq-answer">Alle kan bla gjennom og søke etter bøker uten å opprette konto. For å legge til bøker, skrive anmeldelser og stemme på andres innlegg, må du registrere deg med en e-postadresse.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Hvordan oppretter jeg en konto?</div>
+        <div class="faq-answer">Klikk på «Logg inn» i navigasjonsmenyen, deretter «Registrer deg her». Fyll inn navn, e-postadresse og et passord på minst 6 tegn. Du er klar til å bruke systemet med én gang.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Jeg har glemt passordet mitt – hva gjør jeg?</div>
+        <div class="faq-answer">Klikk «Logg inn» og deretter «Glemt passord?». Skriv inn e-postadressen din, så sender vi deg en lenke for å tilbakestille passordet.</div>
+      </div>
+    </div>
+
+    <!-- Gruppe 2 -->
+    <div class="faq-group" style="margin-bottom:2rem">
+      <h3>📚 Bøker</h3>
+
+      <div class="faq-item">
+        <div class="faq-question">Hvordan legger jeg til en bok?</div>
+        <div class="faq-answer">Logg inn og klikk «+ Legg til bok» i toppen av siden. Fyll inn tittel, forfatter, kategori og en kort beskrivelse. Du kan også legge til en bilde-URL for forsiden og ISBN-nummer.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Kan jeg laste opp et forsidebilde?</div>
+        <div class="faq-answer">I denne versjonen legger du inn en URL til et bilde som allerede ligger på nettet. Du kan finne bokforsider på Open Library (covers.openlibrary.org) eller Bokbasen. Lim inn URL-en i feltet for forsidefoto.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Hvordan søker jeg etter bøker?</div>
+        <div class="faq-answer">Bruk søkefeltet på forsiden til å søke etter tittel eller forfatter. Du kan også filtrere etter kategori ved å klikke på kategorifilteret under søkefeltet.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Kan jeg slette en bok jeg har lagt inn?</div>
+        <div class="faq-answer">Ja, du kan slette dine egne bøker. Åpne bokdetaljsiden og klikk «Slett bok». Merk: dette sletter boken permanent, inkludert alle anmeldelser.</div>
+      </div>
+    </div>
+
+    <!-- Gruppe 3 -->
+    <div class="faq-group" style="margin-bottom:2rem">
+      <h3>⭐ Anmeldelser og vurderinger</h3>
+
+      <div class="faq-item">
+        <div class="faq-question">Hvordan skriver jeg en anmeldelse?</div>
+        <div class="faq-answer">Åpne en bokdetaljside og rull ned. Velg antall stjerner (1–5) ved å klikke på stjernene, skriv din anmeldelse i tekstfeltet, og klikk «Publiser anmeldelse».</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Kan jeg skrive flere anmeldelser av samme bok?</div>
+        <div class="faq-answer">Nei, hver bruker kan kun skrive én anmeldelse per bok. Dette sikrer en rettferdig og autentisk vurdering av hvert verk.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Hva betyr tommel opp og tommel ned?</div>
+        <div class="faq-answer">Du kan gi positiv (👍) eller negativ (👎) tilbakemelding på andres anmeldelser. Du kan bare stemme én gang per anmeldelse. Klikk igjen for å trekke tilbake stemmen din.</div>
+      </div>
+    </div>
+
+    <!-- Gruppe 4 -->
+    <div class="faq-group" style="margin-bottom:2rem">
+      <h3>🚩 Rapportering</h3>
+
+      <div class="faq-item">
+        <div class="faq-question">Hva gjør jeg hvis jeg ser upassende innhold?</div>
+        <div class="faq-answer">Klikk på «🚩 Rapporter»-knappen ved siden av boken eller anmeldelsen. Skriv en kort begrunnelse for rapporten og klikk «Send rapport». Administratorene vil se rapporten og behandle den.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Hva skjer etter at jeg har rapportert noe?</div>
+        <div class="faq-answer">Rapporten sendes til administrasjonspanelet og behandles av en administrator. Innholdet kan bli slettet hvis det bryter med retningslinjene.</div>
+      </div>
+    </div>
+
+    <!-- Gruppe 5 -->
+    <div class="faq-group" style="margin-bottom:2rem">
+      <h3>🛡 For administratorer</h3>
+
+      <div class="faq-item">
+        <div class="faq-question">Hva kan en administrator gjøre?</div>
+        <div class="faq-answer">Administratorer har tilgang til et eget administrasjonspanel. Her kan de se og behandle rapporter, slette bøker og anmeldelser, og gi andre brukere administratorrettigheter.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Hvordan blir jeg administrator?</div>
+        <div class="faq-answer">Administratorrollen tildeles av eksisterende administratorer via administrasjonspanelet. Den første administratoren må settes direkte i Firebase-konsollen.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer"><div class="container footer-inner"><span>© 2025 Røyken VGS Bibliotek</span><a href="faq.html">FAQ</a></div></footer>
+
+  <script type="module" src="../js/utils.js"></script>
+  <script type="module">
+    import { initAuth } from "../js/utils.js";
+    initAuth();
+
+    // FAQ accordion
+    document.querySelectorAll(".faq-question").forEach(q => {
+      q.addEventListener("click", () => {
+        const item = q.parentElement;
+        item.classList.toggle("open");
+      });
+    });
+  </script>
+</body>
+</html>

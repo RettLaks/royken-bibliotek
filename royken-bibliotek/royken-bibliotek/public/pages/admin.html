@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administrasjon – Røyken Bibliotek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="../index.html" class="logo">
+      <span class="logo-icon">📚</span>
+      <span class="logo-text">Røyken <em>Bibliotek</em></span>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html">Hjem</a>
+      <a id="nav-admin" href="admin.html" style="display:none">Admin</a>
+      <a id="nav-add" href="add-book.html" style="display:none" class="btn-outline">+ Legg til bok</a>
+      <a id="nav-login" href="login.html" class="btn-primary">Logg inn</a>
+      <span id="nav-user" style="display:none" class="nav-user">
+        <span id="nav-username"></span>
+        <button id="btn-logout" class="btn-ghost">Logg ut</button>
+      </span>
+    </nav>
+    <button class="hamburger" id="hamburger">☰</button>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <div class="container" style="padding-top:2rem; padding-bottom:4rem">
+    <div class="page-header">
+      <h2>🛡 Administrasjonspanel</h2>
+      <p style="color:var(--muted);margin-top:.3rem">Oversikt over rapporter og innhold</p>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="tab-btn active" data-tab="reports">Rapporter</button>
+      <button class="tab-btn" data-tab="books">Alle bøker</button>
+      <button class="tab-btn" data-tab="users">Brukere</button>
+    </div>
+
+    <!-- Reports tab -->
+    <div id="tab-reports" class="tab-content">
+      <div class="status-bar">
+        <h3 id="reports-count">Laster rapporter…</h3>
+        <label>
+          <input type="checkbox" id="show-resolved" /> Vis behandlede
+        </label>
+      </div>
+      <div id="reports-list"></div>
+    </div>
+
+    <!-- Books tab -->
+    <div id="tab-books" class="tab-content" style="display:none">
+      <h3 style="margin-bottom:1rem">Alle bøker</h3>
+      <div id="admin-books-list"></div>
+    </div>
+
+    <!-- Users tab -->
+    <div id="tab-users" class="tab-content" style="display:none">
+      <h3 style="margin-bottom:1rem">Registrerte brukere</h3>
+      <div id="admin-users-list"></div>
+    </div>
+  </div>
+
+  <footer class="footer"><div class="container footer-inner"><span>© 2025 Røyken VGS Bibliotek</span></div></footer>
+  <script type="module" src="../js/admin.js"></script>
+</body>
+</html>
